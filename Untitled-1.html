@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bistrô Lumière</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Roboto', sans-serif; background:#ffffff; color:#333; line-height:1.6; scroll-behavior:smooth; }
+a { text-decoration:none; color:inherit; }
+
+/* Header */
+header {
+    position:fixed; top:0; width:100%; background:rgba(255,255,255,0.95); display:flex; justify-content:space-between; align-items:center; padding:20px 50px; box-shadow:0 2px 5px rgba(0,0,0,0.1); z-index:1000;
+}
+header h1 { font-family:'Playfair Display', serif; font-size:32px; color:#0055A4; }
+nav a { margin-left:30px; font-weight:500; position:relative; }
+nav a::after { content:''; display:block; width:0; height:2px; background:#EF4135; transition:0.3s; }
+nav a:hover::after { width:100%; }
+
+/* Banner */
+.banner { height:100vh; background:url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920') center/cover no-repeat; display:flex; justify-content:center; align-items:center; position:relative; text-align:center; color:#fff; }
+.banner::after { content:''; position:absolute; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.4); }
+.banner-content { position:relative; z-index:2; animation:fadeIn 2s ease-in-out; }
+.banner-content h2 { font-size:60px; font-family:'Playfair Display', serif; margin-bottom:20px; }
+.banner-content p { font-size:24px; margin-bottom:30px; }
+.banner-content a { background:#EF4135; color:#fff; padding:15px 30px; border-radius:5px; font-weight:bold; transition:0.3s; }
+.banner-content a:hover { background:#A80000; }
+
+@keyframes fadeIn { from{opacity:0; transform:translateY(30px);} to{opacity:1; transform:translateY(0);} }
+
+/* Sections */
+section { padding:100px 50px; }
+section h2 { font-family:'Playfair Display', serif; font-size:40px; margin-bottom:50px; text-align:center; color:#0055A4; }
+
+/* Cardápio separado com imagens */
+.cardapio-list { max-width:900px; margin:auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:30px; }
+.cardapio-list .card { background:#fff; border-radius:15px; overflow:hidden; box-shadow:0 4px 15px rgba(0,0,0,0.1); transition:transform 0.3s, box-shadow 0.3s; }
+.cardapio-list .card:hover { transform:translateY(-10px); box-shadow:0 8px 20px rgba(0,0,0,0.2); }
+.cardapio-list img { width:100%; height:180px; object-fit:cover; }
+.cardapio-list .card-content { padding:20px; }
+.cardapio-list .card-content h3 { margin-bottom:15px; font-size:22px; color:#EF4135; text-align:center; }
+.cardapio-list .card-content p { font-size:16px; color:#444; line-height:1.5; }
+
+/* Sobre */
+.sobre p { max-width:900px; margin:auto; text-align:justify; font-size:18px; color:#444; }
+
+/* Contato / Reservas */
+.contato form { max-width:600px; margin:auto; display:flex; flex-direction:column; }
+.contato input, .contato textarea { padding:15px; margin-bottom:20px; border-radius:5px; border:1px solid #ccc; font-size:16px; }
+.contato button { padding:15px; border:none; background:#0055A4; color:#fff; font-size:18px; border-radius:5px; cursor:pointer; transition:0.3s; }
+.contato button:hover { background:#003366; }
+
+footer { background:#EF4135; color:#fff; text-align:center; padding:40px 20px; margin-top:50px; }
+footer p { margin-bottom:10px; }
+
+@media(max-width:768px){ header { flex-direction:column; } nav { margin-top:10px; } }
+</style>
+</head>
+<body>
+
+<header>
+<h1>Bistrô Lumière</h1>
+<nav>
+<a href="#home">Home</a>
+<a href="#entradas">Entradas</a>
+<a href="#pratos">Pratos</a>
+<a href="#sobremesas">Sobremesas</a>
+<a href="#bebidas">Bebidas</a>
+<a href="#sobre">Sobre Nós</a>
+<a href="#reservas">Reservas</a>
+<a href="#contato">Contato</a>
+</nav>
+</header>
+
+<!-- Banner -->
+<section class="banner" id="home">
+<div class="banner-content">
+<h2>Bem-vindo ao Bistrô Lumière</h2>
+<p>Uma experiência gastronômica francesa inesquecível.</p>
+<a href="#entradas">Ver Cardápio</a>
+</div>
+</section>
+
+<!-- Entradas -->
+<section id="entradas">
+<h2>Entradas</h2>
+<div class="cardapio-list">
+<div class="card">
+<img src="img/foie.jpg" alt="Foie gras">
+<div class="card-content">
+<h3>Foie gras</h3>
+<p>R$ 55,00</p>
+</div>
+</div>
+<div class="card">
+<img src="img/gui.jpg" alt="Quiche Lorraine">
+<div class="card-content">
+<h3>Quiche Lorraine</h3>
+<p>R$ 35,00</p>
+</div>
+</div>
+<div class="card">
+<img src="img/es.jpg" alt="Escargot">
+<div class="card-content">
+<h3>Escargot com manteiga de ervas</h3>
+<p>R$ 48,00</p>
+</div>
+</div>
+<!-- Mais entradas podem ser adicionadas da mesma forma -->
+</div>
+</section>
+
+<!-- Pratos Principais -->
+<section id="pratos">
+<h2>Pratos Principais</h2>
+<div class="cardapio-list">
+<div class="card">
+<img src="img/pa.jpg" alt="Confit de pato">
+<div class="card-content">
+<h3>Confit de pato</h3>
+<p>R$ 95,00</p>
+</div>
+</div>
+<div class="card">
+<img src="img/bo.jpg" alt="Bouillabaisse">
+<div class="card-content">
+<h3>Bouillabaisse</h3>
+<p>R$ 110,00</p>
+</div>
+</div>
+<div class="card">
+<img src="img/file.jpg" alt="Filé mignon">
+<div class="card-content">
+<h3>Filé mignon ao molho de vinho</h3>
+<p>R$ 98,00</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Sobremesas -->
+<section id="sobremesas">
+<h2>Sobremesas</h2>
+<div class="cardapio-list">
+<div class="card">
+<img src="img/cre.jpg" alt="Crème brûlée">
+<div class="card-content">
+<h3>Crème brûlée</h3>
+<p>R$ 28,00</p>
+</div>
+</div>
+<div class="card">
+<img src="img/tart.jpg" alt="Tarte Tatin">
+<div class="card-content">
+<h3>Tarte Tatin</h3>
+<p>R$ 30,00</p>
+</div>
+</div>
+<div class="card">
+<img src="img/mou.jpg" alt="Mousse de chocolate">
+<div class="card-content">
+<h3>Mousse de chocolate belga</h3>
+<p>R$ 26,00</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Bebidas -->
+<section id="bebidas">
+<h2>Bebidas</h2>
+<div class="cardapio-list">
+<div class="card">
+<img src="img/vi.jpg" alt="Vinho tinto">
+<div class="card-content">
+<h3>Vinho tinto Bordeaux</h3>
+<p>R$ 95,00 / garrafa</p>
+</div>
+</div>
+<div class="card">
+<img src="img/cha.jpg" alt="Champagne">
+<div class="card-content">
+<h3>Champagne Brut</h3>
+<p>R$ 150,00 / garrafa</p>
+</div>
+</div>
+<div class="card">
+<img src="img/ku.jpg" alt="Kir Royal">
+<div class="card-content">
+<h3>Kir Royal</h3>
+<p>R$ 28,00 / taça</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Sobre Nós -->
+<section class="sobre" id="sobre">
+<h2>Sobre Nós</h2>
+<p>
+O Bistrô Lumière traz o charme e sofisticação da França para a cidade. Cada detalhe, desde a decoração até a culinária, é pensado para uma experiência única. Nossos chefs seguem receitas tradicionais com toques contemporâneos, garantindo sabores autênticos. O ambiente acolhedor é ideal para jantares românticos, encontros familiares e celebrações. Cada refeição é uma viagem à França.
+</p>
+</section>
+
+<!-- Reservas -->
+<section class="reservas" id="reservas">
+<h2>Faça sua Reserva</h2>
+<p style="text-align:center; margin-bottom:50px;">Garanta seu lugar no Bistrô Lumière e viva uma experiência gastronômica única.</p>
+<div class="contato">
+<form>
+<input type="text" placeholder="Nome Completo" required>
+<input type="email" placeholder="Email" required>
+<input type="tel" placeholder="Telefone" required>
+<textarea placeholder="Data e hora da reserva" required></textarea>
+<button type="submit">Reservar</button>
+</form>
+</div>
+</section>
+
+<!-- Contato -->
+<section class="contato" id="contato">
+<h2>Contato</h2>
+<p style="text-align:center; margin-bottom:50px;">Entre em contato conosco para dúvidas, sugestões ou eventos especiais.</p>
+<div class="contato">
+<form>
+<input type="text" placeholder="Nome" required>
+<input type="email" placeholder="Email" required>
+<input type="tel" placeholder="Telefone" required>
+<textarea placeholder="Mensagem" required></textarea>
+<button type="submit">Enviar Mensagem</button>
+</form>
+</div>
+</section>
+
+<footer>
+<p>&copy; 2025 Bistrô Lumière. Todos os direitos reservados.</p>
+<p>Endereço: Rua Exemplo, 123, Cidade, País | Telefone: (00) 1234-5678</p>
+</footer>
+
+</body>
+</html>
